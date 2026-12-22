@@ -151,7 +151,7 @@
       <select id="setSel"></select>
       <button class="primary" id="btnMock">11문항 시작 (약 20분)</button>
     </div>
-    <div class="muted" style="margin-top:8px">중간 피드백 없이 끝까지 진행하고, 마지막에 문항별 녹음과 체크 결과를 보여줍니다.</div>
+    <div class="muted" style="margin-top:8px">실제 ETS 시험과 동일한 시간(Q1~2 45/45초, Q3~4 45/30초, Q5~7 3초+15/15/30초, Q8~10 45초+3초+15/15/30초, Q11 45/60초)으로 한국어 해설·힌트 없이 끝까지 진행하고, 마지막에 예상 레벨과 문항별 피드백을 보여줍니다.</div>
   </div>
 
   <h2>파트별 연습</h2>
@@ -257,8 +257,8 @@ const SETS = [
   ],
   p3:{ intro:"Imagine that a Canadian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about going to the movies.",
     qs:[
-      { q:"How often do you go to the movies, and who do you usually go with?", model:"I go to the movies about once a month, and I usually go with my friends.", checks:[['빈도 표현 (once a ~ / every ~ / usually)',/once|twice|every|usually|times a/i],['누구와 (with ~)',/\bwith\b/i]] },
-      { q:"How far is the nearest movie theater from your home?", model:"It's about ten minutes from my home by bus.", checks:[['거리 표현 (It\'s about ~ minutes from my home)',/minutes?|hours?|kilometers?|blocks?/i]] },
+      { q:"How often do you go to the movies, and who do you usually go with?", model:"I go to the movies about once a month, and I usually go with my friends.", checks:[['빈도 표현 (once a ~ / every ~ / usually)',/once|twice|every|usually|sometimes|rarely|never|daily|weekly|monthly|weekend|times? a|couple of times/i],['누구와 (with ~ / alone)',/\bwith\b|\balone\b|by myself/i]] },
+      { q:"How far is the nearest movie theater from your home?", model:"It's about ten minutes from my home by bus.", checks:[['거리·소요시간 표현 (about ~ minutes / close / near)',/minutes?|\bmins?\b|hours?|kilometers?|miles?|meters?|blocks?|walking distance|\bclose\b|\bnear\b|\bfar\b/i]] },
       { q:"Do you prefer watching movies at a theater or at home? Why?", model:"I'd say I prefer watching movies at home. Most of all, it's very convenient. So, I can watch movies anytime I want. Also, it's very comfortable. So, I can feel much better because I can lie on the sofa. Therefore, I prefer watching movies at home.", checks:[] }
     ] },
   p4:{ caption:"Marketing Workshop  |  Grand Hotel, Room B  |  March 14",
@@ -267,10 +267,10 @@ const SETS = [
     intro:"Hi, I'm going to attend the marketing workshop, but I lost my schedule. I'd like to ask you some questions.",
     qs:[
       { q:"Where will the workshop be held, and what time does it start?", model:"The workshop will be held on March 14th at the Grand Hotel, Room B. It starts at 9 A.M. with registration.", checks:[['장소 (Grand Hotel)',/grand hotel/i],['시작 시간 (9)',/\b9\b|nine/i]] },
-      { q:"I heard that lunch will be served from twelve o'clock. Is that right?", model:"Actually, I'm sorry, but you have the wrong information. Lunch will be served from 11:30 to 12:30. Please keep that in mind to avoid any confusion.", checks:[['정정 시간 (11:30)',/11[: ]?30|eleven thirty/i]] },
-      { q:"Could you tell me about all the sessions led by Lisa Park?", model:"Sure, let me check. There are two sessions led by Lisa Park. First, a lecture on social media trends is scheduled at 9:30 A.M. Second, a presentation on customer data analysis will be held at 1 P.M.", checks:[['세션 내용 (social media / customer data)',/social media|customer data/i]] }
+      { q:"I heard that lunch will be served from twelve o'clock. Is that right?", model:"Actually, I'm sorry, but you have the wrong information. Lunch will be served from 11:30 to 12:30. Please keep that in mind to avoid any confusion.", checks:[['정정 시간 (11:30)',/11[:. ]?30|eleven thirty/i]] },
+      { q:"Could you tell me about all the sessions led by Lisa Park?", model:"Sure, let me check. There are two sessions led by Lisa Park. First, a lecture on social media trends is scheduled at 9:30 A.M. Second, a presentation on customer data analysis will be held at 1 P.M.", checks:[['두 세션 모두 언급 (social media + customer data)',t=>/social media/i.test(t)&&/customer data|data analysis/i.test(t)]] }
     ] },
-  p5:{ q:"Do you agree or disagree with the following statement? Companies should give bonuses to employees who work on weekends. Give specific reasons and examples to support your opinion.", topic:'bonus',
+  p5:{ q:"Do you agree or disagree with the following statement? Companies should give bonuses to employees who work on weekends. Give specific reasons and examples to support your opinion.", topic:'bonus', kws:['bonus','weekend','work','employee'],
     model:"I agree with the statement. Let me explain why I think this way. Most of all, it can motivate workers to work hard. It makes employees satisfied with their jobs, so they can focus on their work and work more efficiently and productively. From my experience, when I was an intern last year, I got a bonus for working on a weekend. It motivated me to work hard, and it was very helpful for me. Therefore, I think it is a good idea." }
 },
 { name:'세트 B',
@@ -284,7 +284,7 @@ const SETS = [
   ],
   p3:{ intro:"Imagine that a British marketing firm is doing research in your country. You have agreed to participate in a telephone interview about exercise.",
     qs:[
-      { q:"When was the last time you exercised, and what did you do?", model:"The last time I exercised was yesterday. I went jogging in the park near my home.", checks:[['과거 시점 (yesterday / last ~ / ago)',/yesterday|last|ago/i]] },
+      { q:"When was the last time you exercised, and what did you do?", model:"The last time I exercised was yesterday. I went jogging in the park near my home.", checks:[['과거 시점 (yesterday / last ~ / ago)',/yesterday|last|ago|this morning|earlier today|on (mon|tues|wednes|thurs|fri|satur|sun)day/i],['한 운동 언급 (jogging / gym / walk / swim 등)',/jog|run|ran|walk|swim|swam|gym|weight|yoga|cycl|bik|hik|play|stretch|work(ed)? out|exercis/i]] },
       { q:"Where do you usually exercise, and how long do you exercise?", model:"I usually exercise at a gym near my home. I exercise for about an hour.", checks:[['장소 (at a gym / in the park)',/\b(at|in)\b/i],['시간 (for about ~)',/\bfor\b|hour|minutes?/i]] },
       { q:"Do you prefer exercising alone or with friends? Why?", model:"I'd say I prefer exercising with my friends. Most of all, it's very fun. So, I can enjoy it with my friends. Also, it's very effective. So, we can get better results because we can motivate each other. Therefore, I prefer exercising with friends.", checks:[] }
     ] },
@@ -293,11 +293,11 @@ const SETS = [
     rows:[['10:00 A.M.','Emily Clark','Graphic Designer'],['11:00 A.M.','James Lee','Web Developer  (canceled)'],['1:00 P.M.','Sarah Kim','Graphic Designer'],['2:00 P.M.','Tom Baker','Marketing Manager'],['3:00 P.M.','Kevin Moore','Graphic Designer']],
     intro:"Hi, this is Mark from the HR department. I'm going to interview some candidates on Friday, but I don't have the schedule with me. I'd like to ask you some questions.",
     qs:[
-      { q:"What date are the interviews, and where will they take place?", model:"The interviews will be held on Friday, April 8th in Room 302. The first interview starts at 10 A.M.", checks:[['날짜 (April 8)',/april|friday/i],['장소 (Room 302)',/302|room/i]] },
+      { q:"What date are the interviews, and where will they take place?", model:"The interviews will be held on Friday, April 8th in Room 302. The first interview starts at 10 A.M.", checks:[['날짜 (April 8)',/april|friday/i],['장소 (Room 302)',/302|three (oh|zero) two/i]] },
       { q:"I think I'm meeting James Lee at eleven o'clock. Is that correct?", model:"Actually, I'm sorry, but the interview with James Lee, who applied for the web developer position, has been canceled. Please keep that in mind to avoid any confusion.", checks:[['취소 사실 (canceled)',/cancel/i]] },
       { q:"Could you give me all the details about the candidates applying for the graphic designer position?", model:"Sure, let me check. There are three candidates. First, Emily Clark is scheduled at 10 A.M. Second, Sarah Kim will be interviewed at 1 P.M. Lastly, Kevin Moore will be interviewed at 3 P.M.", checks:[['세 명 모두 언급 (Emily / Sarah / Kevin)',t=>/emily/i.test(t)&&/sarah/i.test(t)&&/kevin/i.test(t)]] }
     ] },
-  p5:{ q:"Do you agree or disagree with the following statement? High school students should be required to do volunteer work. Give specific reasons and examples to support your opinion.", topic:'learn',
+  p5:{ q:"Do you agree or disagree with the following statement? High school students should be required to do volunteer work. Give specific reasons and examples to support your opinion.", topic:'learn', kws:['volunteer','school','student','community'],
     model:"I agree with the statement. Let me explain why I think this way. Most of all, they can learn many things, such as social skills, teamwork, and responsibility. And these skills are valuable for a lifetime, so it will be very helpful for their future. From my experience, when I was in high school, I volunteered at a library, and I learned many useful skills. It was very helpful for me. Therefore, I think it is a good idea." }
 },
 { name:'세트 C',
@@ -311,8 +311,8 @@ const SETS = [
   ],
   p3:{ intro:"Imagine that an American marketing firm is doing research in your country. You have agreed to participate in a telephone interview about parks.",
     qs:[
-      { q:"How often do you visit a park, and what do you usually do there?", model:"I visit a park about twice a week, and I usually take a walk there.", checks:[['빈도 표현 (once / twice / every)',/once|twice|every|usually|times a/i]] },
-      { q:"How far is the nearest park from your home?", model:"It's about five minutes from my home on foot, so I go there very often.", checks:[['거리 표현 (about ~ minutes)',/minutes?|hours?|kilometers?|blocks?/i]] },
+      { q:"How often do you visit a park, and what do you usually do there?", model:"I visit a park about twice a week, and I usually take a walk there.", checks:[['빈도 표현 (once / twice / every)',/once|twice|every|usually|sometimes|rarely|never|daily|weekly|monthly|weekend|times? a|couple of times/i]] },
+      { q:"How far is the nearest park from your home?", model:"It's about five minutes from my home on foot, so I go there very often.", checks:[['거리·소요시간 표현 (about ~ minutes / close / near)',/minutes?|\bmins?\b|hours?|kilometers?|miles?|meters?|blocks?|walking distance|\bclose\b|\bnear\b|\bfar\b/i]] },
       { q:"What would you like to see improved in the parks in your area? Why?", model:"I'd say I would like to see more benches in the parks in my area. Most of all, the benches are very old, so we need new ones. Also, if we had more benches here, it would be more convenient. So, people can relax comfortably. Therefore, I think the parks should have more benches.", checks:[['개선 표현 (if we had more ~ / we need new ones)',/if we had|need new|more/i]] }
     ] },
   p4:{ caption:"Westfield Public Library  |  Family Reading Day  |  Saturday, May 20  |  Main Hall",
@@ -324,7 +324,7 @@ const SETS = [
       { q:"I heard the book signing will be in the afternoon. Is that right?", model:"Actually, I'm sorry, but you have the wrong information. The book signing will be held from 11 A.M. to 12 P.M. by Robert Hall. Please keep that in mind to avoid any confusion.", checks:[['정정 시간 (11 ~ 12)',/11|eleven/i]] },
       { q:"Can you tell me about all the events led by Robert Hall?", model:"Sure, let me check. First, a book signing for The Silent River is scheduled at 11 A.M. by Robert Hall. Second, a workshop on writing your first novel will be held at 1 P.M. by Robert Hall.", checks:[['두 행사 언급 (book signing / workshop)',t=>/sign/i.test(t)&&/workshop|novel/i.test(t)]] }
     ] },
-  p5:{ q:"Do you agree or disagree with the following statement? Companies should reduce the use of paper in the office, even if it is less convenient. Give specific reasons and examples to support your opinion.", topic:'env',
+  p5:{ q:"Do you agree or disagree with the following statement? Companies should reduce the use of paper in the office, even if it is less convenient. Give specific reasons and examples to support your opinion.", topic:'env', kws:['paper','tree','environment','office'],
     model:"I agree with the statement. Let me explain why I think this way. Most of all, it is good for the environment. Pollution is a serious issue these days, and using less paper can save a lot of trees. From my experience, when I was a high school student, I learned about the environment. It was very useful because I was able to understand the importance of the environment. Therefore, I think it is a good idea." }
 }
 ];
@@ -340,12 +340,12 @@ const DIRECTIONS = {
 };
 
 const TIPS = {
-  1:["전치사, and, or, 쉼표, 마침표가 보이면 잠깐 끊기","the 뒤에 a, e, i, o, u로 시작하는 단어면 '디'로 발음 (예외: the University는 '더', the Hour는 '디')","복수 -s 발음 챙기기","ph는 f 발음 (photo), f는 아랫입술 깨물기, v는 깨물고 진동","j는 입을 좀 오므리고, z는 좀 찢기"],
-  2:["1) This picture was taken in/outdoors (in a park, on a street, in an office, kitchen, cafe)","2) In the middle / On the left side / On the right side / In the foreground + a man/woman with 헤어스타일 / wearing ~ + is 행동 (while 행동-ing)","3) In the background, there are many buildings, trees, cabinets, shelves","4) Overall, it looks calm and peaceful / busy","사람 수: there are 사람수 + 행동 (5명 이상일 때만 many), one of them has ~ / is ~, the others = 나머지","4~5문장으로 끝내기, 그룹으로 묶어서 묘사하고 디테일 추가"],
-  '3s':["Q5, Q6는 최대한 짧게: 질문 문장을 그대로 답으로 바꾸기","빈도: I usually ~ once a week / every day","누구와: I usually ~ with my friends","거리: It's about 10 minutes from my home","마지막: I ~ yesterday / 하루 중 언제: I usually do it in the evening","Do, Does, Be동사, 조동사 질문은 yes or no로 먼저 답하기"],
-  '3l':["서론: I think ~ / I prefer ~ / I'd say ~ / I don't think","Most of all, it's (이유1). So, 근거 문장 1개","Also, it's (이유2). So, 근거 문장 1개","(Therefore, 주장)","이유+근거 예: convenient / efficient → It can save a lot of time","fun / enjoyable → I can enjoy it with my friends","interesting / exciting → I like trying new things","helpful → I can do things more easily, healthy → it's good for my health","부정: I don't have much time, I'm very busy with my work / It's inconvenient","개선 질문: if we had more N here, it would be more convenient / they are old so we need new ones"],
-  4:["8번: It will be held on 날짜 at 장소 at 시간 (현재형 질문이면 It starts at ~)","9번: Actually ~ 로 시작해서 on 날짜 / at 장소 / from 시작 to 종료 / by 사람 다 읽기","9번 마무리: Please keep that in mind to avoid any confusion.","10번: Sure, let me check. First, ~ is scheduled at 시간 by 사람. Second, ~ will be held at 시간 by 사람."],
-  5:["I'd say / I agree / I disagree with the statement.","Let me explain why I think this way.","Most of all, 주장 + 덧붙이는 문장","From my experience, ~","Therefore, I think it is a good idea.","파트1 끝나고 남는 시간에 메모: 배움 / 보너스 / 여가 / 환경 / 업무"]
+  1:["의미 단위(전치사구 앞, and/or, 쉼표, 마침표)에서 자연스럽게 끊어 읽기","the 뒤에 a, e, i, o, u로 시작하는 단어면 '디'로 발음 (예외: the University는 '더', the Hour는 '디')","복수 -s / 과거 -ed 끝소리 정확히 발음하기","ph는 f 발음 (photo), f는 아랫입술 깨물기, v는 깨물고 진동","나열(A, B, and C)은 앞 두 개 끝을 올리고 마지막은 내리기 · 목표 속도 110~155 단어/분"],
+  2:["1) This picture was taken in/outdoors (in a park, on a street, in an office, kitchen, cafe)","2) In the middle / On the left side / On the right side / In the foreground + a man/woman with 헤어스타일 / wearing ~ + is 행동 (while 행동-ing)","3) In the background, there are many buildings, trees, cabinets, shelves","4) Overall, it looks calm and peaceful / busy","사람 수: there are 사람수 + 행동 (5명 이상일 때만 many), one of them has ~ / is ~, the others = 나머지","30초 안에 4~5문장(45~65단어)으로 깔끔하게 마무리하기"],
+  '3s':["Q5, Q6는 15초이므로 삐 소리 직후 질문 문장을 받아 바로 답하기 (15~35단어)","빈도: I usually ~ once a week / every day","누구와: I usually ~ with my friends","거리: It's about 10 minutes from my home","마지막: I ~ yesterday / 하루 중 언제: I usually do it in the evening","Do, Does, Be동사, 조동사 질문은 yes or no로 먼저 답하기"],
+  '3l':["서론: I think ~ / I prefer ~ / I'd say ~ / I don't think","이유1: Most of all / First of all + 근거(So / Because ~)","이유2: Also / Second / In addition + 근거(So / For example ~)","마무리(선택): Therefore, 주장 (30초 안에 끝내기)","이유+근거 예: convenient / efficient → It can save a lot of time","fun / enjoyable → I can enjoy it with my friends","부정: I don't have much time, I'm very busy with my work / It's inconvenient","개선 질문: if we had more N here, it would be more convenient / they are old so we need new ones"],
+  4:["8번: It will be held on 날짜 at 장소 at 시간 (현재형 질문이면 It starts at ~)","9번: Actually / I'm sorry, but ~ 로 잘못된 정보를 바로잡고 on 날짜 / at 장소 / from 시작 to 종료 / by 사람 말하기","9번 마무리: Please keep that in mind to avoid any confusion.","10번(2번 들려줌): Sure, let me check. 조건에 맞는 항목을 하나도 빠뜨리지 말고 First, Second(, Lastly)로 전부 말하기"],
+  5:["입장: I agree / I disagree / I'd say A is better / I prefer ~","이유 연결: Let me explain why / First of all, ~ (질문 키워드를 꼭 포함해 암기형 감점 피하기)","근거+예시: Most of all, 주장 + 구체적 예시(From my experience / For example, ~)","마무리: Therefore, I think it is a good idea.","60초 기준 70~120단어(45~55초) 분량 목표 · IH/AL을 노리면 이유 2개 또는 구체적인 개인 경험 추가"]
 };
 const P5_TOPIC = {
   learn:"배움 (학생, 교육, 체험, 봉사, 팀활동): Most of all, they can learn many things, such as social skills, teamwork, patience, responsibility. And these skills are valuable for a lifetime, so it will be very helpful for their future.",
@@ -356,25 +356,26 @@ const P5_TOPIC = {
 };
 
 const CHECKS = {
-  2:[["장소로 시작 (This picture was taken ~)",/picture was taken|this is a picture|taken (in|at|on)/i],
-     ["위치 표현 (In the middle / On the left side)",/in the middle|on the (left|right)|in the foreground/i],
-     ["외모 묘사 (wearing ~ / with ~ hair)",/wearing|hair|glasses|\bhat\b|beard/i],
-     ["행동 묘사 (is/are + -ing)",/\b(is|are)\s+\w+ing\b/i],
-     ["배경 (In the background)",/in the background|background/i],
-     ["마무리 (Overall, it looks ~)",/overall|it looks/i]],
-  '3l':[["서론 (I'd say / I think / I prefer)",/\bi('d| would) say|\bi think|\bi prefer|\bi don'?t think|\bi would like/i],
-     ["Most of all, it's ~",/most of all|first of all/i],
-     ["So + 근거 문장",/\bso\b/i],
-     ["Also, it's ~",/\balso\b/i],
-     ["Therefore 마무리",/therefore/i,true]],
-  '4_0':[["it will be held / it starts",/will be held|will take place|\bstarts?\b|held/i],["on 날짜",/\bon\b/i],["at/in 장소",/\b(at|in)\b/i]],
-  '4_1':[["Actually 로 시작",/\bactually\b/i],["Please keep that in mind ~",/keep that in mind|confusion/i,true]],
-  '4_2':[["Sure, let me check",/\bsure\b|let me check/i],["First, ~",/\bfirst\b/i],["Second, ~",/\bsecond\b/i],["by 사람 / at 시간",/\bby\b|\bat\b/i]],
-  5:[["입장 (I agree / disagree / I'd say)",/\bi (strongly )?(agree|disagree)|\bi'?d say/i],
-     ["Let me explain why I think this way",/let me explain/i],
-     ["Most of all, 주장",/most of all|first of all/i],
-     ["From my experience, ~",/from my experience|when i was/i],
-     ["Therefore 마무리",/therefore/i]]
+  2:[["장소로 시작 (This picture was taken ~)",/picture was taken|this is a picture|taken (in|at|on)|shows a|can see a/i],
+     ["위치 표현 (In the middle / On the left side)",/in the middle|on the (left|right)|in the foreground|in front of|next to/i],
+     ["외모·복장 묘사 (wearing ~ / with ~ hair)",/wearing|hair|glasses|\bhat\b|beard|shirt|suit|jacket|helmet/i],
+     ["행동 묘사 (현재진행형 is/are + -ing)",/\b(is|are|'s|'re)\s+(\w+\s+)?\w+ing\b|\b(sitting|standing|walking|holding|looking|working|reading|talking|eating|drinking|playing|riding|cooking|cutting|selling|giving)\b/i],
+     ["배경 (In the background)",/in the background|background|behind/i],
+     ["마무리 (Overall, it looks ~)",/overall|it looks|seems|atmosphere/i],
+     ["적정 분량 (30초 기준 35단어 이상)",t => wc(t) >= 35]],
+  '3l':[["서론·입장 (I'd say / I think / I prefer)",/\bi('d| would) say|\bi think|\bi prefer|\bi don'?t think|\bi would like|in my opinion|\bi believe/i],
+     ["첫 번째 이유 (Most of all / First of all)",/most of all|first of all|\bfirst(ly)?\b|one reason|main reason/i],
+     ["근거 연결 (So / Because / For example)",/\bso\b|\bbecause\b|\bsince\b|for example|as a result|that'?s why/i],
+     ["추가 이유 (Also / Second / In addition)",/\balso\b|\bsecond(ly)?\b|in addition|moreover|another reason|besides/i],
+     ["마무리 (Therefore / In conclusion)",/therefore|in conclusion|for these reasons|that'?s why/i,true]],
+  '4_0':[["행사 안내 표현 (will be held / starts / takes place)",/will be held|will take place|\bstarts?\b|\bbegins?\b|\bheld\b|\bis on\b/i],["날짜·시간 전치사 (on / at)",/\bon\b|\bat\b/i],["장소 전치사 (at / in)",/\b(at|in)\b/i]],
+  '4_1':[["정정 시작 (Actually / I'm sorry / No)",/\bactually\b|\bsorry\b|\bafraid\b|\bincorrect\b|\bwrong\b|not right|\bno\b/i],["마무리 안내 (Please keep that in mind ~)",/keep that in mind|confusion|let me know/i,true]],
+  '4_2':[["확인·도입 (Sure, let me check / There are ~)",/\bsure\b|let me check|of course|there are (two|three|\d)/i],["첫 번째 항목 (First / One is ~)",/\bfirst(ly)?\b|\bone is\b|one of them/i],["두 번째 항목 (Second / The other / Also)",/\bsecond(ly)?\b|the other|next|\balso\b|\band\b/i],["시간·담당자 정보 (at 시간 / by 사람)",/\bby\b|\bat\b|\bfrom\b/i]],
+  5:[["입장 밝히기 (I agree / disagree / I'd say / I think)",/\bi (strongly )?(agree|disagree)|\bi'?d say|\bi think|\bi prefer|\bi believe|in my opinion/i],
+     ["이유 전개 (Let me explain / Most of all / First of all)",/let me explain|most of all|first of all|\bfirst(ly)?\b|two reasons|main reason/i],
+     ["구체적 예시 (From my experience / For example)",/from my experience|when i was|for example|for instance|in my case|last year|one time/i],
+     ["결론 마무리 (Therefore / In conclusion)",/therefore|in conclusion|for these reasons|to sum up|that'?s why/i],
+     ["충분한 분량 (60초 기준 65단어 이상 권장)",t => wc(t) >= 65]]
 };
 
 /* ================= 유틸 & 리소스 관리 ================= */
@@ -537,7 +538,7 @@ function stopMeter(){
   if (state.meterStop) { state.meterStop(); state.meterStop = null; }
 }
 
-function startMeter(stream){
+function startMeter(stream, onVoice){
   stopMeter();
   const wrap = $('#meterWrap'), fill = $('#meterFill');
   if (!wrap || !fill || !stream) return;
@@ -556,7 +557,9 @@ function startMeter(stream){
       an.getByteTimeDomainData(data);
       let sum = 0;
       for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
-      const rms = Math.min(1, Math.sqrt(sum / data.length) * 4.2);
+      const rawRms = Math.sqrt(sum / data.length);
+      if (onVoice && rawRms > 0.025) onVoice();
+      const rms = Math.min(1, rawRms * 4.2);
       fill.style.transform = `scaleX(${rms.toFixed(3)})`;
       raf = requestAnimationFrame(draw);
     };
@@ -588,13 +591,20 @@ function pickMimeType(){
 function startCapture(liveEl, useMeter = true){
   const chunks = [];
   const mime = pickMimeType();
+  const startedAt = performance.now();
+  let firstVoiceSec = null, lastVoiceSec = null;
+  const markVoice = () => {
+    const sec = (performance.now() - startedAt) / 1000;
+    if (firstVoiceSec === null) firstVoiceSec = sec;
+    lastVoiceSec = sec;
+  };
   let rec = null;
   try {
     rec = mime ? new MediaRecorder(state.stream, { mimeType: mime }) : new MediaRecorder(state.stream);
     rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
     rec.start();
   } catch(e) { rec = null; }
-  if (useMeter) startMeter(state.stream);
+  if (useMeter) startMeter(state.stream, markVoice);
 
   let finalText = '', interim = '', active = true, sr = null, srStopped = false, srResolve = null;
   let restartTimer = 0;
@@ -605,6 +615,7 @@ function startCapture(liveEl, useMeter = true){
     sr.continuous = true;
     sr.interimResults = true;
     sr.onresult = e => {
+      markVoice();
       let curFinal = '', curInterim = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i];
@@ -649,7 +660,12 @@ function startCapture(liveEl, useMeter = true){
           ? new Promise(r => { srResolve = r; try { sr.stop(); } catch(e) { r(); } setTimeout(r, 650); })
           : Promise.resolve();
         waitSR.then(() => {
-          res({ url: blobUrl, text: (finalText + interim).replace(/\s+/g, ' ').trim() });
+          res({
+            url: blobUrl,
+            text: (finalText + interim).replace(/\s+/g, ' ').trim(),
+            firstVoiceSec,
+            lastVoiceSec
+          });
         });
       };
       if (rec && rec.state !== 'inactive') {
@@ -736,8 +752,8 @@ async function answer(it, sec){
   const cap = startCapture($('#live'));
   const used = await countdown(sec, '답변 중 (녹음)', 'rec');
   setPhase('저장 중', 'info');
-  const { url, text } = await cap.stop();
-  return { it, url, text, used, limit: sec };
+  const { url, text, firstVoiceSec, lastVoiceSec } = await cap.stop();
+  return { it, url, text, used, limit: sec, firstVoiceSec, lastVoiceSec };
 }
 
 async function runItem(it, first){
@@ -782,11 +798,12 @@ async function runItem(it, first){
     setPhase('질문 듣기', 'info'); await speak(it.q);
     if (ex) await ko('질문 뜻', '질문 뜻은, ' + ex.q);
     if (state.abort) return null;
-    await beep(); await countdown(S.ko ? 5 : 3, '준비', 'prep');
+    await countdown(S.ko ? 5 : 3, '준비 (3초 후 삐 소리)', 'prep');
     return answer(it, it.idx === 2 ? 30 : 15);
   }
   if (it.part === 4) {
     if (first) {
+      setPhase('안내 음성', 'info'); await speak('Begin preparing now.'); await beep();
       await countdown(PREP(), '표 읽는 시간', 'prep');
       if (state.abort) return null;
       setPhase('전화 내용', 'info'); await speak(it.group.intro);
@@ -797,14 +814,15 @@ async function runItem(it, first){
     if (it.idx === 2 && !state.abort) { await sleep(500); await speak(it.q); }
     if (ex) await ko('질문 뜻', '질문 뜻은, ' + ex.q);
     if (state.abort) return null;
-    await beep(); await countdown(S.ko ? 5 : 3, '준비', 'prep');
+    await countdown(S.ko ? 5 : 3, '준비 (3초 후 삐 소리)', 'prep');
     return answer(it, it.idx === 2 ? 30 : 15);
   }
   if (it.part === 5) {
     setPhase('질문 듣기', 'info'); await speak(it.q);
     if (ex) await ko('질문 뜻', '질문 뜻은, ' + ex.q);
     if (state.abort) return null;
-    await beep(); await countdown(PREP(), '준비 시간', 'prep');
+    setPhase('안내 음성', 'info'); await speak('Begin preparing now.'); await beep();
+    await countdown(PREP(), '준비 시간', 'prep');
     if (state.abort) return null;
     setPhase('안내 음성', 'info'); await speak('Begin speaking now.');
     return answer(it, 60);
@@ -818,6 +836,9 @@ async function run(items, mode){
   try { await ensureMic(); }
   catch(e) { alert('마이크를 사용할 수 없습니다. 브라우저 주소창의 마이크 권한을 허용해 주세요.\n\n' + e.message); return; }
   clearBlobs();
+  if (mode === 'mock') {
+    state.settings = { ...state.settings, directions: true, ko: false, shortPrep: false, hint: false, showQ: false };
+  }
   state.running = true; state.abort = false; state.results = []; state.mode = mode; state.guided = {};
   try {
     let lastPart = 0;
@@ -888,18 +909,38 @@ function readAloudCheck(text, hyp){
   return { acc: disp.length ? hitDisp.filter(Boolean).length / disp.length : 0, html, missed };
 }
 
+const STOP_WORDS = new Set(['agree','disagree','following','statement','should','would','could','which','better','specific','reasons','examples','support','opinion','their','about','there','where','having','instead','spend','money','companies','people','students','parents','children','employees','workers','cities','project','provide','required','reduce','office','between','other','things','with','give','your','have','more','than','such','even','less','high']);
+function topicKeywords(it){
+  if (it.kws && it.kws.length) return it.kws;
+  const words = (it.q || '').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(w => w.length >= 4 && !STOP_WORDS.has(w));
+  return [...new Set(words)].slice(0, 6);
+}
+
 function getChecks(it){
   let list = [];
   if (it.part === 2) list = CHECKS[2];
   if (it.part === 3) list = it.idx === 2 ? CHECKS['3l'] : [["짧고 바로 답하기 (6~45단어)", t => wc(t) >= 6 && wc(t) <= 45]];
   if (it.part === 4) list = CHECKS['4_' + it.idx];
-  if (it.part === 5) list = CHECKS[5];
+  if (it.part === 5) {
+    list = CHECKS[5].slice();
+    const kws = topicKeywords(it);
+    if (kws.length) {
+      list.push([`질문 주제어 반영 (${kws.slice(0, 4).join(' / ')})`, t => kws.some(k => new RegExp('\\b' + k, 'i').test(t))]);
+    }
+  }
   return list.concat(it.checks || []);
 }
 
 function analyze(r){
   const t = r.text || '', it = r.it;
-  const out = { words: wc(t), wpm: r.used > 3 ? Math.round(wc(t) / r.used * 60) : 0, checks: [], score: 0, warn: [] };
+  const hasVoiceSpan = typeof r.firstVoiceSec === 'number' && typeof r.lastVoiceSec === 'number' && r.lastVoiceSec > r.firstVoiceSec + 0.5;
+  const spokenSec = hasVoiceSpan ? Math.min(r.limit, Math.max(1, r.lastVoiceSec - r.firstVoiceSec)) : r.used;
+  const out = {
+    words: wc(t),
+    spokenSec,
+    wpm: spokenSec > 3 ? Math.round(wc(t) / spokenSec * 60) : 0,
+    checks: [], score: 0, warn: []
+  };
   if (it.part === 1) {
     const rc = readAloudCheck(it.text, t);
     out.read = rc; out.score = rc.acc;
@@ -909,9 +950,18 @@ function analyze(r){
     out.score = req.length ? req.filter(c => c.ok).length / req.length : 0;
   }
   if (!t) out.warn.push('인식된 말이 없습니다. 마이크나 인터넷 연결을 확인해 보세요.');
-  if (t && r.used >= r.limit - 0.5 && it.part !== 1 && r.limit >= 30) out.warn.push('시간을 끝까지 다 썼어요. 마무리 문장(Overall / Therefore)까지 시간 안에 넣는 연습을 해보세요.');
-  if (t && r.used < r.limit * 0.6 && !(it.part === 3 && it.idx < 2) && !(it.part === 4 && it.idx < 2)) out.warn.push(`답변 시간 ${Math.round(r.used)}초 / ${r.limit}초. 시간을 더 채워 보세요.`);
-  if (it.part === 1 && out.wpm && out.wpm > 175) out.warn.push('읽는 속도가 빠른 편이에요. 끊어 읽기를 지키면서 천천히 읽어 보세요.');
+  if (t && typeof r.firstVoiceSec === 'number' && r.firstVoiceSec >= 3.5) {
+    out.warn.push(`삐 소리 후 첫 발화까지 ${r.firstVoiceSec.toFixed(1)}초 걸렸어요. 시작 문장을 바로 꺼내는 연습을 해보세요.`);
+  }
+  const cutoffRisk = hasVoiceSpan ? (r.lastVoiceSec >= r.limit - 1.2) : (r.used >= r.limit - 0.5 && out.words > 0);
+  if (t && cutoffRisk && it.part !== 1 && r.limit >= 30) {
+    out.warn.push('제한 시간 끝까지 말하다가 끊겼을 수 있어요. 마무리 문장(Overall / Therefore)까지 시간 안에 끝내는 연습을 해보세요.');
+  }
+  if (t && spokenSec < r.limit * 0.55 && !(it.part === 3 && it.idx < 2) && !(it.part === 4 && it.idx < 2) && it.part !== 1) {
+    out.warn.push(`실제 발화 시간 약 ${Math.round(spokenSec)}초 / ${r.limit}초. 근거와 예시를 덧붙여 시간을 더 채워 보세요.`);
+  }
+  if (it.part === 1 && out.wpm > 170) out.warn.push(`읽는 속도(${out.wpm} 단어/분)가 빠른 편이에요. 110~155 단어/분 정도로 또박또박 끊어 읽어 보세요.`);
+  if (it.part === 1 && out.wpm && out.wpm < 85) out.warn.push(`읽는 속도(${out.wpm} 단어/분)가 다소 느려요. 준비 시간에 어려운 단어를 미리 입으로 훑어 보세요.`);
   return out;
 }
 
@@ -930,7 +980,7 @@ function fbCard(r){
       <div class="score ${pct >= 75 ? 'good' : 'bad'}">${it.part === 1 ? '정확도 ' : '체크 '}${pct}%</div>
     </div>
     ${r.url ? `<audio controls preload="metadata" src="${r.url}"></audio>` : '<div class="muted" style="margin:6px 0">(녹음 오디오가 없습니다)</div>'}
-    <div class="stats"><span>말한 시간 <b>${Math.round(r.used)}초</b> / ${r.limit}초</span><span>단어 <b>${a.words}</b>개</span>${a.wpm ? `<span>속도 <b>${a.wpm}</b> 단어/분</span>` : ''}</div>`;
+    <div class="stats"><span>발화 시간 <b>약 ${Math.round(a.spokenSec)}초</b> / ${r.limit}초</span><span>단어 <b>${a.words}</b>개</span>${a.wpm ? `<span>속도 <b>${a.wpm}</b> 단어/분</span>` : ''}</div>`;
   if (it.part !== 1) h += `<div class="label">내 답변 (인식 결과)</div><div class="live">${esc(r.text) || '<span class="muted">(인식 없음)</span>'}</div>`;
   if (it.part === 1) h += `<div class="label" style="margin-top:10px">인식되지 않은 단어 (빨간 물결)</div><div class="passage" style="font-size:17px">${a.read.html}</div>`;
   if (a.checks.length) h += `<div class="label" style="margin-top:12px">노트 템플릿 체크</div><ul class="checks">` +
@@ -967,14 +1017,27 @@ function showFeedback(r){
   });
 }
 
+function estimateLevel(avg){
+  if (avg >= 0.90) return 'AL ~ IH 목표권 (150~170+ 참고)';
+  if (avg >= 0.80) return 'IH 목표권 (140~150 참고)';
+  if (avg >= 0.68) return 'IM3 목표권 (130 참고)';
+  if (avg >= 0.55) return 'IM2 목표권 (120 참고)';
+  if (avg >= 0.40) return 'IM1 목표권 (110 참고)';
+  return 'IL 이하 기초 단계 (템플릿·발음 집중 연습)';
+}
+
 function showResults(){
   const cards = state.results.map(fbCard);
   const avg = cards.length ? cards.reduce((s,c) => s + c.score, 0) / cards.length : 0;
   const byPart = {};
   state.results.forEach((r,i) => { (byPart[r.it.part] = byPart[r.it.part] || []).push(cards[i].score); });
+  const partAvgs = Object.entries(byPart).map(([p,s]) => [p, s.reduce((a,b)=>a+b,0)/s.length]);
+  const weakest = partAvgs.slice().sort((a,b) => a[1] - b[1])[0];
   $('#resSummary').innerHTML = `<div class="row" style="justify-content:space-between"><b>전체 평균</b><span class="score ${avg >= .75 ? 'good' : 'bad'}">${Math.round(avg*100)}%</span></div>` +
-    '<div class="stats">' + Object.entries(byPart).map(([p,s]) => `<span>Part ${p} <b>${Math.round(s.reduce((a,b)=>a+b,0)/s.length*100)}%</b></span>`).join('') + '</div>' +
-    '<div class="muted">Part 1은 인식된 단어 비율, 나머지는 노트 템플릿 표현을 썼는지 비율입니다. 실제 점수가 아니라 연습용 지표예요.</div>';
+    `<div style="margin:6px 0;font-size:15px"><b>연습용 예상 레벨 참고:</b> ${estimateLevel(avg)}</div>` +
+    '<div class="stats">' + partAvgs.map(([p,v]) => `<span>Part ${p} <b>${Math.round(v*100)}%</b></span>`).join('') + '</div>' +
+    (weakest && weakest[1] < 0.8 ? `<div style="margin:6px 0;font-size:14px;color:var(--red)">📌 집중 보완 추천: <b>Part ${weakest[0]}</b> (${Math.round(weakest[1]*100)}%) — 아래 모범 답안과 해설을 듣고 파트별 연습으로 다시 도전해 보세요.</div>` : '') +
+    '<div class="muted">Part 1은 인식된 단어 비율, Part 2~5는 ETS 핵심 요소(구조·정보 정확성·분량·주제 반영) 체크 비율입니다. 실제 발음·억양·문법은 녹음 파일을 직접 들어보며 함께 점검하세요.</div>';
   $('#resBody').innerHTML = cards.map(c => c.html).join('');
   show('results');
 }
@@ -991,27 +1054,27 @@ const EXTRA_P3 = [
     ] },
   { intro:"Imagine that a Canadian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about restaurants.",
     qs:[
-      { q:"How often do you eat at a restaurant, and who do you usually go with?", model:"I eat at a restaurant about twice a week, and I usually go with my family.", checks:[['빈도 (once / twice / every)',/once|twice|every|usually|times a/i],['누구와 (with ~)',/\bwith\b/i]] },
+      { q:"How often do you eat at a restaurant, and who do you usually go with?", model:"I eat at a restaurant about twice a week, and I usually go with my family.", checks:[['빈도 (once / twice / every)',/once|twice|every|usually|sometimes|rarely|never|daily|weekly|monthly|weekend|times? a|couple of times/i],['누구와 (with ~ / alone)',/\bwith\b|\balone\b|by myself/i]] },
       { q:"What kind of food do you usually eat when you go to a restaurant?", model:"I usually eat Korean food, because it's very healthy and delicious.", checks:[['I usually eat ~',/usually|eat|like/i]] },
       { q:"When choosing a restaurant, which is more important to you, the price or the taste? Why?", model:"I'd say the taste is more important to me. Most of all, it's very enjoyable. So, I can have a great time with my friends. Also, it's very meaningful. So, I can feel much better after a long day. Therefore, I think taste is more important.", checks:[] }
     ] },
   { intro:"Imagine that a marketing firm is doing research in your country. You have agreed to participate in a telephone interview about online shopping.",
     qs:[
-      { q:"How often do you shop online, and what do you usually buy?", model:"I shop online about once a week, and I usually buy clothes.", checks:[['빈도 (once / twice / every)',/once|twice|every|usually|times a/i]] },
+      { q:"How often do you shop online, and what do you usually buy?", model:"I shop online about once a week, and I usually buy clothes.", checks:[['빈도 (once / twice / every)',/once|twice|every|usually|sometimes|rarely|never|daily|weekly|monthly|weekend|times? a|couple of times/i]] },
       { q:"Where do you usually get information about products before you buy them?", model:"I usually get information from online reviews and videos.", checks:[['I usually get ~ from ~',/usually|from|review/i]] },
       { q:"What are the advantages of shopping online compared to shopping at a store?", model:"I'd say online shopping is very convenient. Most of all, it can save a lot of time. So, I don't need to go to the store. Also, it's very efficient. So, I can compare prices easily and save money. Therefore, I prefer shopping online.", checks:[] }
     ] }
 ];
 const EXTRA_P5 = [
-  { q:"Do you agree or disagree with the following statement? Companies should provide a relaxation space, such as a lounge, for their employees. Give specific reasons and examples to support your opinion.", topic:'rest',
-    model:"I agree with the statement. Let me explain why I think this way. Most of all, it is good for their mental health. It relieves their stress, and they can relax. From my experience, when I was an intern, I was really stressed out, but the lounge was very helpful for me. Therefore, I think it is a good idea." },
-  { q:"Which is better for a team project: having a meeting in person or online? Give specific reasons and examples to support your opinion.", topic:'work',
+  { q:"Do you agree or disagree with the following statement? Companies should provide a relaxation space, such as a lounge, for their employees. Give specific reasons and examples to support your opinion.", topic:'rest', kws:['relax','lounge','space','break','stress','rest'],
+    model:"I agree with the statement. Let me explain why I think this way. Most of all, it is good for their mental health. It relieves their stress, and they can take a short break and relax during a busy workday. From my experience, when I was an intern, I was really stressed out, but resting in the lounge helped me recharge and focus better. Therefore, I think it is a good idea." },
+  { q:"Which is better for a team project: having a meeting in person or online? Give specific reasons and examples to support your opinion.", topic:'work', kws:['meeting','person','online','face','team'],
     model:"I'd say having a meeting in person is better. Let me explain why I think this way. Most of all, it helps team members stay focused on their tasks. As a result, they can work more efficiently and productively. From my experience, I used to work at a company, and face-to-face meetings helped me concentrate on my work. Therefore, I think it is a better idea." },
-  { q:"Do you agree or disagree with the following statement? Parents should let their children have a pet. Give specific reasons and examples to support your opinion.", topic:'learn',
+  { q:"Do you agree or disagree with the following statement? Parents should let their children have a pet. Give specific reasons and examples to support your opinion.", topic:'learn', kws:['pet','dog','cat','animal'],
     model:"I agree with the statement. Let me explain why I think this way. Most of all, they can learn many things, such as patience and responsibility. And these skills are valuable for a lifetime, so it will be very helpful for their future. From my experience, when I was in elementary school, I had a dog, and I learned many useful things. Therefore, I think it is a good idea." },
-  { q:"Do you agree or disagree with the following statement? Companies should give employees extra days off instead of a cash bonus. Give specific reasons and examples to support your opinion.", topic:'rest',
+  { q:"Do you agree or disagree with the following statement? Companies should give employees extra days off instead of a cash bonus. Give specific reasons and examples to support your opinion.", topic:'rest', kws:['day','off','vacation','holiday','bonus','cash','break'],
     model:"I agree with the statement. Let me explain why I think this way. Most of all, it is good for their mental health. It relieves their stress, and they can relax with their families. From my experience, when I was a college student, I was really stressed out, and taking a few days off was very helpful for me. Therefore, I think it is a good idea." },
-  { q:"Do you agree or disagree with the following statement? Cities should spend more money on public transportation than on new roads. Give specific reasons and examples to support your opinion.", topic:'env',
+  { q:"Do you agree or disagree with the following statement? Cities should spend more money on public transportation than on new roads. Give specific reasons and examples to support your opinion.", topic:'env', kws:['transport','bus','subway','road','traffic','train'],
     model:"I agree with the statement. Let me explain why I think this way. Most of all, it is good for the environment. Pollution is a serious issue these days, and if more people take the bus or subway, there will be less air pollution. From my experience, when I was a high school student, I learned about the environment, and I understood the importance of public transportation. Therefore, I think it is a good idea." }
 ];
 
